@@ -36,7 +36,7 @@
 ### Таблица фактов
 
 **All_Treasures** — объединяет все данные о запасах:
-treasure_id | location_id | quantity | pirate_id | status | curse_id
+treasure_id , location_id , quantity , pirate_id , status , curse_id 
 
 Статусы распределены следующим образом:
 
@@ -48,20 +48,9 @@ treasure_id | location_id | quantity | pirate_id | status | curse_id
 ## ⚙️ Загрузка и модель
 
 Все таблицы загружены в Power BI **без преобразований в Power Query**. Связи построены автоматически, сформировав классическую схему **«звезда»**:
-┌──────────┐
-│ Treasures│
-└────┬─────┘
-│
-┌────────┐ ┌▼────────┐ ┌─────────┐
-│ Location│◄──┤ Fact ├───►│ Pirates │
-└────────┘ │Treasures│ └─────────┘
-└──┬──────┘
-│
-┌────▼─────┐
-│ Courses │
-└──────────┘
 
-text
+<img width="4174" height="2150" alt="deepseek_mermaid_20260305_8f249c" src="https://github.com/user-attachments/assets/26f4fcf4-ad82-4346-828c-8165069e06c6" />
+
 
 Доступа к Power BI Service нет, поэтому дашборды доступны только в десктоп-версии.
 
@@ -75,8 +64,6 @@ text
 
 **Мера:** 
 Всего сокровищ = SUM(All_Treasures[quantity])
-
-text
 
 **Срезы:**
 - Регион (континент)
@@ -121,8 +108,6 @@ DIVIDE(
 [Всего сокровищ],
 SUM(Pirates[crew_size])
 )
-
-text
 
 - **Доли команд в мировых запасах** — таблица с гистограммами в ячейках. Доли рассчитаны через отдельные таблицы, отфильтрованные по типу сокровищ (да, способ громоздкий, но надёжный). Надеюсь, Нептун будет благосклонен.
 
